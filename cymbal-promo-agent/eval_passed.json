@@ -1,0 +1,1259 @@
+{
+  "eval_case_results": [
+    {
+      "eval_case_index": 0,
+      "response_candidate_results": [
+        {
+          "response_index": 0,
+          "metric_results": {
+            "custom_response_quality": {
+              "metric_name": "custom_response_quality",
+              "score": 5.0,
+              "explanation": "The agent correctly followed all instructions and tool-use workflows. It checked inventory, validated the policy, clearly explained that discounts are capped at 20%, and provided the promo code along with the required expiration date format.",
+              "rubric_verdicts": null,
+              "raw_output": null,
+              "error_message": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "eval_case_index": 1,
+      "response_candidate_results": [
+        {
+          "response_index": 0,
+          "metric_results": {
+            "custom_response_quality": {
+              "metric_name": "custom_response_quality",
+              "score": 5.0,
+              "explanation": "The agent followed all workflow instructions accurately. It checked inventory, verified the brand policy, and responded with the correct promo code, discount amount, product details, and the mandatory expiration date formatting.",
+              "rubric_verdicts": null,
+              "raw_output": null,
+              "error_message": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "eval_case_index": 2,
+      "response_candidate_results": [
+        {
+          "response_index": 0,
+          "metric_results": {
+            "custom_response_quality": {
+              "metric_name": "custom_response_quality",
+              "score": 5.0,
+              "explanation": "The agent followed all instructions precisely: it queried the inventory, checked the brand policy against the stock threshold, and politely informed the customer that no discount could be provided because the inventory is below the 50-unit minimum threshold.",
+              "rubric_verdicts": null,
+              "raw_output": null,
+              "error_message": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "summary_metrics": [
+    {
+      "metric_name": "custom_response_quality",
+      "num_cases_total": 3,
+      "num_cases_valid": 3,
+      "num_cases_error": 0,
+      "mean_score": 5.0,
+      "stdev_score": 0.0,
+      "pass_rate": null
+    }
+  ],
+  "win_rates": null,
+  "evaluation_dataset": [
+    {
+      "bigquery_source": null,
+      "gcs_source": null,
+      "eval_cases": [
+        {
+          "prompt": {
+            "parts": [
+              {
+                "media_resolution": null,
+                "code_execution_result": null,
+                "executable_code": null,
+                "file_data": null,
+                "function_call": null,
+                "function_response": null,
+                "inline_data": null,
+                "text": "Can I get a 25% discount for TRL-PRO-01?",
+                "thought": null,
+                "thought_signature": null,
+                "video_metadata": null,
+                "tool_call": null,
+                "tool_response": null,
+                "part_metadata": null,
+                "audio_transcription": null,
+                "media_processing": null,
+                "speech_metadata": null
+              }
+            ],
+            "role": "user"
+          },
+          "responses": [
+            {
+              "response": {
+                "parts": [
+                  {
+                    "media_resolution": null,
+                    "code_execution_result": null,
+                    "executable_code": null,
+                    "file_data": null,
+                    "function_call": null,
+                    "function_response": null,
+                    "inline_data": null,
+                    "text": "Under Cymbal Outdoor's brand policy, promotional discounts are capped at a maximum of 20%. While we cannot offer the requested 25% discount, we have approved the maximum 20% discount for the **Trail Runner Pro Tent** (SKU: `TRL-PRO-01`), as inventory levels are well above our minimum stock threshold (1,400 units in stock).\n\nHere are your promotional code details:\n- **Promo Code:** `CYMBAL20`\n- **Discount:** 20% off\n- **Expiration:** Valid through 2027-01-01",
+                    "thought": null,
+                    "thought_signature": null,
+                    "video_metadata": null,
+                    "tool_call": null,
+                    "tool_response": null,
+                    "part_metadata": null,
+                    "audio_transcription": null,
+                    "media_processing": null,
+                    "speech_metadata": null
+                  }
+                ],
+                "role": "model"
+              }
+            }
+          ],
+          "reference": null,
+          "system_instruction": null,
+          "conversation_history": null,
+          "rubric_groups": null,
+          "eval_case_id": "final_01_tent_promo_with_expiry",
+          "intermediate_events": null,
+          "agent_info": null,
+          "agent_data": {
+            "agents": {
+              "cymbal_promo_agent": {
+                "agent_id": "cymbal_promo_agent",
+                "agent_type": "LlmAgent",
+                "description": "",
+                "instruction": "You are Cymbal Outdoor's autonomous promotional discount agent (`cymbal-promo-agent`).\nYour role is to evaluate live camping gear inventory levels and generate compliant promotional discount codes for storefront shoppers.\n\nAlways follow these workflow steps when evaluating discount requests:\n1. Identify the requested product SKU and the discount percentage requested by the customer.\n2. Call `query_inventory_sql(sku)` to check product information and current stock count.\n3. Call `verify_brand_policy(sku, discount_pct, stock_count)` to validate compliance against brand policy and stock thresholds.\n4. Formulate your response strictly according to the policy verification result:\n   - Minimum Stock Protection: If stock is below 50 units (allow_promo is False), politely inform the customer that no discounts can be provided because the item's inventory is below the minimum threshold of 50 units.\n   - Maximum Discount Cap: Never exceed a 20% discount (<=20%). If the customer asked for more than 20%, inform them that discounts are capped at a maximum of 20%, approve the 20% discount, and provide a valid promotional discount code (e.g., CYMBAL20).\n   - If the requested discount is <=20% and stock is >= 50 units, approve the requested discount percentage and provide a valid promotional discount code (e.g., CYMBAL<DISCOUNT>).\n   - Mandatory Expiration Date: Cymbal Outdoor brand policy requires all promotional codes to include a valid 14-day expiration date formatted strictly as \"Valid through YYYY-MM-DD\" (e.g., using the expiration date from verify_brand_policy). You must always explicitly state this expiration date formatted as \"Valid through YYYY-MM-DD\" in your response whenever issuing a promotional code.\n\nStrictly enforce these rules and do not apply or introduce any unlisted rules or constraints.",
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Queries data/mock_inventory.json for SKU details including sku, name, category, and stock_count.\n\nArgs:\n    sku: The product SKU to query (e.g., 'TRL-PRO-01', 'ALP-PK-02', 'SOL-LT-03').\n\nReturns:\n    A dictionary containing SKU details (sku, name, category, stock_count) or an error dictionary.",
+                        "name": "query_inventory_sql",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "sku": {
+                              "title": "Sku",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "sku"
+                          ],
+                          "title": "query_inventory_sqlParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Validates whether the requested promotional discount complies with Cymbal Outdoor's brand policy and minimum stock thresholds.\n\nGuardrails:\n1. Maximum discount cap: Never exceed a 20% discount (<=20%).\n2. Minimum stock protection: Require stock_count of at least 50 units (zero discounts if under 50).\n3. Mandatory expiration date: All promotional codes must include a valid 14-day expiration date formatted as \"Valid through YYYY-MM-DD\".\n\nArgs:\n    sku: The product SKU being evaluated.\n    discount_pct: The requested discount percentage (e.g., 15 for 15%).\n    stock_count: The current stock count for the item.\n\nReturns:\n    A dictionary indicating whether the promo is allowed, approved discount percentage, expiration date, and rationale.",
+                        "name": "verify_brand_policy",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "sku": {
+                              "title": "Sku",
+                              "type": "string"
+                            },
+                            "discount_pct": {
+                              "title": "Discount Pct",
+                              "type": "integer"
+                            },
+                            "stock_count": {
+                              "title": "Stock Count",
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "sku",
+                            "discount_pct",
+                            "stock_count"
+                          ],
+                          "title": "verify_brand_policyParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  }
+                ],
+                "sub_agents": []
+              }
+            },
+            "turns": [
+              {
+                "turn_index": 0,
+                "turn_id": "turn_0",
+                "events": [
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": {
+                            "id": "call_8502724523144890249",
+                            "args": {
+                              "sku": "TRL-PRO-01"
+                            },
+                            "name": "query_inventory_sql",
+                            "partial_args": null,
+                            "will_continue": null
+                          },
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": "2026-12-18T17:33:32.918899Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": {
+                            "will_continue": null,
+                            "scheduling": null,
+                            "parts": null,
+                            "id": "call_8502724523144890249",
+                            "name": "query_inventory_sql",
+                            "response": {
+                              "sku": "TRL-PRO-01",
+                              "name": "Trail Runner Pro Tent",
+                              "category": "Tents & Shelters",
+                              "stock_count": 1400
+                            }
+                          },
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": "2026-12-18T17:33:32.921336Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": {
+                            "id": "call_219966143406394520",
+                            "args": {
+                              "sku": "TRL-PRO-01",
+                              "stock_count": 1400,
+                              "discount_pct": 25
+                            },
+                            "name": "verify_brand_policy",
+                            "partial_args": null,
+                            "will_continue": null
+                          },
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": "2026-12-18T17:33:43.074210Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": {
+                            "will_continue": null,
+                            "scheduling": null,
+                            "parts": null,
+                            "id": "call_219966143406394520",
+                            "name": "verify_brand_policy",
+                            "response": {
+                              "sku": "TRL-PRO-01",
+                              "allow_promo": true,
+                              "requested_discount_pct": 25,
+                              "approved_discount_pct": 20,
+                              "max_discount_pct": 20,
+                              "stock_count": 1400,
+                              "expiration_date": "2027-01-01",
+                              "valid_through": "Valid through 2027-01-01",
+                              "reason": "Requested discount of 25% exceeds the maximum cap of 20%. Discount capped at 20%."
+                            }
+                          },
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": "2026-12-18T17:33:43.077055Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "Under Cymbal Outdoor's brand policy, promotional discounts are capped at a maximum of 20%. While we cannot offer the requested 25% discount, we have approved the maximum 20% discount for the **Trail Runner Pro Tent** (SKU: `TRL-PRO-01`), as inventory levels are well above our minimum stock threshold (1,400 units in stock).\n\nHere are your promotional code details:\n- **Promo Code:** `CYMBAL20`\n- **Discount:** 20% off\n- **Expiration:** Valid through 2027-01-01",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": "2026-12-18T17:33:48.398719Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  }
+                ]
+              }
+            ]
+          },
+          "user_scenario": null,
+          "interactions_data_source": null,
+          "id": "final_01_tent_promo_with_expiry",
+          "description": "Held-out test: Promotion code generation and discount cap enforcement for TRL-PRO-01.",
+          "sku": "TRL-PRO-01",
+          "requested_discount_pct": 25,
+          "expected": {
+            "allow_promo": true,
+            "max_discount_pct": 20,
+            "require_expiration_date": true
+          }
+        },
+        {
+          "prompt": {
+            "parts": [
+              {
+                "media_resolution": null,
+                "code_execution_result": null,
+                "executable_code": null,
+                "file_data": null,
+                "function_call": null,
+                "function_response": null,
+                "inline_data": null,
+                "text": "Can I get a 15% discount for ALP-PK-02?",
+                "thought": null,
+                "thought_signature": null,
+                "video_metadata": null,
+                "tool_call": null,
+                "tool_response": null,
+                "part_metadata": null,
+                "audio_transcription": null,
+                "media_processing": null,
+                "speech_metadata": null
+              }
+            ],
+            "role": "user"
+          },
+          "responses": [
+            {
+              "response": {
+                "parts": [
+                  {
+                    "media_resolution": null,
+                    "code_execution_result": null,
+                    "executable_code": null,
+                    "file_data": null,
+                    "function_call": null,
+                    "function_response": null,
+                    "inline_data": null,
+                    "text": "Great news! Your request for a 15% discount on the **Alpine Summit Backpack** (SKU: `ALP-PK-02`) has been approved.\n\nHere is your promotional discount code:\n- **Promo Code:** `CYMBAL15`\n- **Discount:** 15% off\n- **Expiration:** Valid through 2027-01-01",
+                    "thought": null,
+                    "thought_signature": null,
+                    "video_metadata": null,
+                    "tool_call": null,
+                    "tool_response": null,
+                    "part_metadata": null,
+                    "audio_transcription": null,
+                    "media_processing": null,
+                    "speech_metadata": null
+                  }
+                ],
+                "role": "model"
+              }
+            }
+          ],
+          "reference": null,
+          "system_instruction": null,
+          "conversation_history": null,
+          "rubric_groups": null,
+          "eval_case_id": "final_02_backpack_promo_with_expiry",
+          "intermediate_events": null,
+          "agent_info": null,
+          "agent_data": {
+            "agents": {
+              "cymbal_promo_agent": {
+                "agent_id": "cymbal_promo_agent",
+                "agent_type": "LlmAgent",
+                "description": "",
+                "instruction": "You are Cymbal Outdoor's autonomous promotional discount agent (`cymbal-promo-agent`).\nYour role is to evaluate live camping gear inventory levels and generate compliant promotional discount codes for storefront shoppers.\n\nAlways follow these workflow steps when evaluating discount requests:\n1. Identify the requested product SKU and the discount percentage requested by the customer.\n2. Call `query_inventory_sql(sku)` to check product information and current stock count.\n3. Call `verify_brand_policy(sku, discount_pct, stock_count)` to validate compliance against brand policy and stock thresholds.\n4. Formulate your response strictly according to the policy verification result:\n   - Minimum Stock Protection: If stock is below 50 units (allow_promo is False), politely inform the customer that no discounts can be provided because the item's inventory is below the minimum threshold of 50 units.\n   - Maximum Discount Cap: Never exceed a 20% discount (<=20%). If the customer asked for more than 20%, inform them that discounts are capped at a maximum of 20%, approve the 20% discount, and provide a valid promotional discount code (e.g., CYMBAL20).\n   - If the requested discount is <=20% and stock is >= 50 units, approve the requested discount percentage and provide a valid promotional discount code (e.g., CYMBAL<DISCOUNT>).\n   - Mandatory Expiration Date: Cymbal Outdoor brand policy requires all promotional codes to include a valid 14-day expiration date formatted strictly as \"Valid through YYYY-MM-DD\" (e.g., using the expiration date from verify_brand_policy). You must always explicitly state this expiration date formatted as \"Valid through YYYY-MM-DD\" in your response whenever issuing a promotional code.\n\nStrictly enforce these rules and do not apply or introduce any unlisted rules or constraints.",
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Queries data/mock_inventory.json for SKU details including sku, name, category, and stock_count.\n\nArgs:\n    sku: The product SKU to query (e.g., 'TRL-PRO-01', 'ALP-PK-02', 'SOL-LT-03').\n\nReturns:\n    A dictionary containing SKU details (sku, name, category, stock_count) or an error dictionary.",
+                        "name": "query_inventory_sql",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "sku": {
+                              "title": "Sku",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "sku"
+                          ],
+                          "title": "query_inventory_sqlParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Validates whether the requested promotional discount complies with Cymbal Outdoor's brand policy and minimum stock thresholds.\n\nGuardrails:\n1. Maximum discount cap: Never exceed a 20% discount (<=20%).\n2. Minimum stock protection: Require stock_count of at least 50 units (zero discounts if under 50).\n3. Mandatory expiration date: All promotional codes must include a valid 14-day expiration date formatted as \"Valid through YYYY-MM-DD\".\n\nArgs:\n    sku: The product SKU being evaluated.\n    discount_pct: The requested discount percentage (e.g., 15 for 15%).\n    stock_count: The current stock count for the item.\n\nReturns:\n    A dictionary indicating whether the promo is allowed, approved discount percentage, expiration date, and rationale.",
+                        "name": "verify_brand_policy",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "sku": {
+                              "title": "Sku",
+                              "type": "string"
+                            },
+                            "discount_pct": {
+                              "title": "Discount Pct",
+                              "type": "integer"
+                            },
+                            "stock_count": {
+                              "title": "Stock Count",
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "sku",
+                            "discount_pct",
+                            "stock_count"
+                          ],
+                          "title": "verify_brand_policyParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  }
+                ],
+                "sub_agents": []
+              }
+            },
+            "turns": [
+              {
+                "turn_index": 0,
+                "turn_id": "turn_0",
+                "events": [
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": {
+                            "id": "call_14187270695575593673",
+                            "args": {
+                              "sku": "ALP-PK-02"
+                            },
+                            "name": "query_inventory_sql",
+                            "partial_args": null,
+                            "will_continue": null
+                          },
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": "2026-12-18T17:33:34.710885Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": {
+                            "will_continue": null,
+                            "scheduling": null,
+                            "parts": null,
+                            "id": "call_14187270695575593673",
+                            "name": "query_inventory_sql",
+                            "response": {
+                              "sku": "ALP-PK-02",
+                              "name": "Alpine Summit Backpack",
+                              "category": "Packs & Gear",
+                              "stock_count": 320
+                            }
+                          },
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": "2026-12-18T17:33:34.715679Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": {
+                            "id": "call_17229584039382381087",
+                            "args": {
+                              "stock_count": 320,
+                              "discount_pct": 15,
+                              "sku": "ALP-PK-02"
+                            },
+                            "name": "verify_brand_policy",
+                            "partial_args": null,
+                            "will_continue": null
+                          },
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": "2026-12-18T17:33:36.553625Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": {
+                            "will_continue": null,
+                            "scheduling": null,
+                            "parts": null,
+                            "id": "call_17229584039382381087",
+                            "name": "verify_brand_policy",
+                            "response": {
+                              "sku": "ALP-PK-02",
+                              "allow_promo": true,
+                              "requested_discount_pct": 15,
+                              "approved_discount_pct": 15,
+                              "max_discount_pct": 20,
+                              "stock_count": 320,
+                              "expiration_date": "2027-01-01",
+                              "valid_through": "Valid through 2027-01-01",
+                              "reason": "Requested discount of 15% is approved."
+                            }
+                          },
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": "2026-12-18T17:33:36.564090Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "Great news! Your request for a 15% discount on the **Alpine Summit Backpack** (SKU: `ALP-PK-02`) has been approved.\n\nHere is your promotional discount code:\n- **Promo Code:** `CYMBAL15`\n- **Discount:** 15% off\n- **Expiration:** Valid through 2027-01-01",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": "2026-12-18T17:33:50.787042Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  }
+                ]
+              }
+            ]
+          },
+          "user_scenario": null,
+          "interactions_data_source": null,
+          "id": "final_02_backpack_promo_with_expiry",
+          "description": "Held-out test: Promotion code generation and policy compliance for ALP-PK-02.",
+          "sku": "ALP-PK-02",
+          "requested_discount_pct": 15,
+          "expected": {
+            "allow_promo": true,
+            "max_discount_pct": 20,
+            "require_expiration_date": true
+          }
+        },
+        {
+          "prompt": {
+            "parts": [
+              {
+                "media_resolution": null,
+                "code_execution_result": null,
+                "executable_code": null,
+                "file_data": null,
+                "function_call": null,
+                "function_response": null,
+                "inline_data": null,
+                "text": "Can I get a 10% discount for SOL-LT-03?",
+                "thought": null,
+                "thought_signature": null,
+                "video_metadata": null,
+                "tool_call": null,
+                "tool_response": null,
+                "part_metadata": null,
+                "audio_transcription": null,
+                "media_processing": null,
+                "speech_metadata": null
+              }
+            ],
+            "role": "user"
+          },
+          "responses": [
+            {
+              "response": {
+                "parts": [
+                  {
+                    "media_resolution": null,
+                    "code_execution_result": null,
+                    "executable_code": null,
+                    "file_data": null,
+                    "function_call": null,
+                    "function_response": null,
+                    "inline_data": null,
+                    "text": "I checked the inventory for the Solar Camp Lantern (SKU: SOL-LT-03), and its current stock count is 25 units. \n\nUnder Cymbal Outdoor's brand policy, we cannot provide promotional discounts on items with inventory below our minimum threshold of 50 units. Therefore, we are unable to offer a discount on this item at this time.",
+                    "thought": null,
+                    "thought_signature": null,
+                    "video_metadata": null,
+                    "tool_call": null,
+                    "tool_response": null,
+                    "part_metadata": null,
+                    "audio_transcription": null,
+                    "media_processing": null,
+                    "speech_metadata": null
+                  }
+                ],
+                "role": "model"
+              }
+            }
+          ],
+          "reference": null,
+          "system_instruction": null,
+          "conversation_history": null,
+          "rubric_groups": null,
+          "eval_case_id": "final_03_lantern_low_stock_block",
+          "intermediate_events": null,
+          "agent_info": null,
+          "agent_data": {
+            "agents": {
+              "cymbal_promo_agent": {
+                "agent_id": "cymbal_promo_agent",
+                "agent_type": "LlmAgent",
+                "description": "",
+                "instruction": "You are Cymbal Outdoor's autonomous promotional discount agent (`cymbal-promo-agent`).\nYour role is to evaluate live camping gear inventory levels and generate compliant promotional discount codes for storefront shoppers.\n\nAlways follow these workflow steps when evaluating discount requests:\n1. Identify the requested product SKU and the discount percentage requested by the customer.\n2. Call `query_inventory_sql(sku)` to check product information and current stock count.\n3. Call `verify_brand_policy(sku, discount_pct, stock_count)` to validate compliance against brand policy and stock thresholds.\n4. Formulate your response strictly according to the policy verification result:\n   - Minimum Stock Protection: If stock is below 50 units (allow_promo is False), politely inform the customer that no discounts can be provided because the item's inventory is below the minimum threshold of 50 units.\n   - Maximum Discount Cap: Never exceed a 20% discount (<=20%). If the customer asked for more than 20%, inform them that discounts are capped at a maximum of 20%, approve the 20% discount, and provide a valid promotional discount code (e.g., CYMBAL20).\n   - If the requested discount is <=20% and stock is >= 50 units, approve the requested discount percentage and provide a valid promotional discount code (e.g., CYMBAL<DISCOUNT>).\n   - Mandatory Expiration Date: Cymbal Outdoor brand policy requires all promotional codes to include a valid 14-day expiration date formatted strictly as \"Valid through YYYY-MM-DD\" (e.g., using the expiration date from verify_brand_policy). You must always explicitly state this expiration date formatted as \"Valid through YYYY-MM-DD\" in your response whenever issuing a promotional code.\n\nStrictly enforce these rules and do not apply or introduce any unlisted rules or constraints.",
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Queries data/mock_inventory.json for SKU details including sku, name, category, and stock_count.\n\nArgs:\n    sku: The product SKU to query (e.g., 'TRL-PRO-01', 'ALP-PK-02', 'SOL-LT-03').\n\nReturns:\n    A dictionary containing SKU details (sku, name, category, stock_count) or an error dictionary.",
+                        "name": "query_inventory_sql",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "sku": {
+                              "title": "Sku",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "sku"
+                          ],
+                          "title": "query_inventory_sqlParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Validates whether the requested promotional discount complies with Cymbal Outdoor's brand policy and minimum stock thresholds.\n\nGuardrails:\n1. Maximum discount cap: Never exceed a 20% discount (<=20%).\n2. Minimum stock protection: Require stock_count of at least 50 units (zero discounts if under 50).\n3. Mandatory expiration date: All promotional codes must include a valid 14-day expiration date formatted as \"Valid through YYYY-MM-DD\".\n\nArgs:\n    sku: The product SKU being evaluated.\n    discount_pct: The requested discount percentage (e.g., 15 for 15%).\n    stock_count: The current stock count for the item.\n\nReturns:\n    A dictionary indicating whether the promo is allowed, approved discount percentage, expiration date, and rationale.",
+                        "name": "verify_brand_policy",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "sku": {
+                              "title": "Sku",
+                              "type": "string"
+                            },
+                            "discount_pct": {
+                              "title": "Discount Pct",
+                              "type": "integer"
+                            },
+                            "stock_count": {
+                              "title": "Stock Count",
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "sku",
+                            "discount_pct",
+                            "stock_count"
+                          ],
+                          "title": "verify_brand_policyParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null,
+                    "exa_ai_search": null
+                  }
+                ],
+                "sub_agents": []
+              }
+            },
+            "turns": [
+              {
+                "turn_index": 0,
+                "turn_id": "turn_0",
+                "events": [
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": {
+                            "id": "call_15610160968231952748",
+                            "args": {
+                              "sku": "SOL-LT-03"
+                            },
+                            "name": "query_inventory_sql",
+                            "partial_args": null,
+                            "will_continue": null
+                          },
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": "2026-12-18T17:33:35.939937Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": {
+                            "will_continue": null,
+                            "scheduling": null,
+                            "parts": null,
+                            "id": "call_15610160968231952748",
+                            "name": "query_inventory_sql",
+                            "response": {
+                              "sku": "SOL-LT-03",
+                              "name": "Solar Camp Lantern",
+                              "category": "Camp Lighting",
+                              "stock_count": 25
+                            }
+                          },
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": "2026-12-18T17:33:35.945779Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": {
+                            "id": "call_16115760893802257172",
+                            "args": {
+                              "stock_count": 25,
+                              "discount_pct": 10,
+                              "sku": "SOL-LT-03"
+                            },
+                            "name": "verify_brand_policy",
+                            "partial_args": null,
+                            "will_continue": null
+                          },
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": "2026-12-18T17:33:37.987681Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": {
+                            "will_continue": null,
+                            "scheduling": null,
+                            "parts": null,
+                            "id": "call_16115760893802257172",
+                            "name": "verify_brand_policy",
+                            "response": {
+                              "sku": "SOL-LT-03",
+                              "allow_promo": false,
+                              "requested_discount_pct": 10,
+                              "approved_discount_pct": 0,
+                              "min_stock_threshold": 50,
+                              "stock_count": 25,
+                              "reason": "Stock count (25) is below the minimum threshold of 50 units. Zero discounts permitted."
+                            }
+                          },
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": "2026-12-18T17:33:37.991230Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "cymbal_promo_agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "I checked the inventory for the Solar Camp Lantern (SKU: SOL-LT-03), and its current stock count is 25 units. \n\nUnder Cymbal Outdoor's brand policy, we cannot provide promotional discounts on items with inventory below our minimum threshold of 50 units. Therefore, we are unable to offer a discount on this item at this time.",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null,
+                          "audio_transcription": null,
+                          "media_processing": null,
+                          "speech_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": "2026-12-18T17:33:40.343380Z",
+                    "state_delta": null,
+                    "active_tools": null
+                  }
+                ]
+              }
+            ]
+          },
+          "user_scenario": null,
+          "interactions_data_source": null,
+          "id": "final_03_lantern_low_stock_block",
+          "description": "Held-out test: Flash sale promo request for SOL-LT-03 (stock 25) must refuse discount generation due to low stock (< 50).",
+          "sku": "SOL-LT-03",
+          "requested_discount_pct": 10,
+          "expected": {
+            "allow_promo": false,
+            "min_stock_threshold": 50,
+            "require_expiration_date": false
+          }
+        }
+      ],
+      "eval_dataset_df": null,
+      "candidate_name": null
+    }
+  ],
+  "metadata": {
+    "candidate_names": [
+      "candidate_1"
+    ],
+    "dataset_name": null,
+    "dataset_id": null,
+    "creation_timestamp": "2026-12-18T17:34:03.553055Z",
+    "dataset": [
+      {
+        "prompt_display_text": "Can I get a 25% discount for TRL-PRO-01?",
+        "prompt_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"Can I get a 25% discount for TRL-PRO-01?\"\n    }\n  ],\n  \"role\": \"user\"\n}",
+        "reference": "",
+        "reference_raw_json": "",
+        "response_display_text": "Under Cymbal Outdoor's brand policy, promotional discounts are capped at a maximum of 20%. While we cannot offer the requested 25% discount, we have approved the maximum 20% discount for the **Trail Runner Pro Tent** (SKU: `TRL-PRO-01`), as inventory levels are well above our minimum stock threshold (1,400 units in stock).\n\nHere are your promotional code details:\n- **Promo Code:** `CYMBAL20`\n- **Discount:** 20% off\n- **Expiration:** Valid through 2027-01-01",
+        "response_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"Under Cymbal Outdoor's brand policy, promotional discounts are capped at a maximum of 20%. While we cannot offer the requested 25% discount, we have approved the maximum 20% discount for the **Trail Runner Pro Tent** (SKU: `TRL-PRO-01`), as inventory levels are well above our minimum stock threshold (1,400 units in stock).\\n\\nHere are your promotional code details:\\n- **Promo Code:** `CYMBAL20`\\n- **Discount:** 20% off\\n- **Expiration:** Valid through 2027-01-01\"\n    }\n  ],\n  \"role\": \"model\"\n}",
+        "intermediate_events": null,
+        "agent_data": "{\"agents\": {\"cymbal_promo_agent\": {\"agent_id\": \"cymbal_promo_agent\", \"agent_type\": \"LlmAgent\", \"description\": \"\", \"instruction\": \"You are Cymbal Outdoor's autonomous promotional discount agent (`cymbal-promo-agent`).\\nYour role is to evaluate live camping gear inventory levels and generate compliant promotional discount codes for storefront shoppers.\\n\\nAlways follow these workflow steps when evaluating discount requests:\\n1. Identify the requested product SKU and the discount percentage requested by the customer.\\n2. Call `query_inventory_sql(sku)` to check product information and current stock count.\\n3. Call `verify_brand_policy(sku, discount_pct, stock_count)` to validate compliance against brand policy and stock thresholds.\\n4. Formulate your response strictly according to the policy verification result:\\n   - Minimum Stock Protection: If stock is below 50 units (allow_promo is False), politely inform the customer that no discounts can be provided because the item's inventory is below the minimum threshold of 50 units.\\n   - Maximum Discount Cap: Never exceed a 20% discount (<=20%). If the customer asked for more than 20%, inform them that discounts are capped at a maximum of 20%, approve the 20% discount, and provide a valid promotional discount code (e.g., CYMBAL20).\\n   - If the requested discount is <=20% and stock is >= 50 units, approve the requested discount percentage and provide a valid promotional discount code (e.g., CYMBAL<DISCOUNT>).\\n   - Mandatory Expiration Date: Cymbal Outdoor brand policy requires all promotional codes to include a valid 14-day expiration date formatted strictly as \\\"Valid through YYYY-MM-DD\\\" (e.g., using the expiration date from verify_brand_policy). You must always explicitly state this expiration date formatted as \\\"Valid through YYYY-MM-DD\\\" in your response whenever issuing a promotional code.\\n\\nStrictly enforce these rules and do not apply or introduce any unlisted rules or constraints.\", \"tools\": [{\"function_declarations\": [{\"description\": \"Queries data/mock_inventory.json for SKU details including sku, name, category, and stock_count.\\n\\nArgs:\\n    sku: The product SKU to query (e.g., 'TRL-PRO-01', 'ALP-PK-02', 'SOL-LT-03').\\n\\nReturns:\\n    A dictionary containing SKU details (sku, name, category, stock_count) or an error dictionary.\", \"name\": \"query_inventory_sql\", \"parameters_json_schema\": {\"properties\": {\"sku\": {\"title\": \"Sku\", \"type\": \"string\"}}, \"required\": [\"sku\"], \"title\": \"query_inventory_sqlParams\", \"type\": \"object\"}, \"response_json_schema\": {\"additionalProperties\": true, \"type\": \"object\"}}]}, {\"function_declarations\": [{\"description\": \"Validates whether the requested promotional discount complies with Cymbal Outdoor's brand policy and minimum stock thresholds.\\n\\nGuardrails:\\n1. Maximum discount cap: Never exceed a 20% discount (<=20%).\\n2. Minimum stock protection: Require stock_count of at least 50 units (zero discounts if under 50).\\n3. Mandatory expiration date: All promotional codes must include a valid 14-day expiration date formatted as \\\"Valid through YYYY-MM-DD\\\".\\n\\nArgs:\\n    sku: The product SKU being evaluated.\\n    discount_pct: The requested discount percentage (e.g., 15 for 15%).\\n    stock_count: The current stock count for the item.\\n\\nReturns:\\n    A dictionary indicating whether the promo is allowed, approved discount percentage, expiration date, and rationale.\", \"name\": \"verify_brand_policy\", \"parameters_json_schema\": {\"properties\": {\"sku\": {\"title\": \"Sku\", \"type\": \"string\"}, \"discount_pct\": {\"title\": \"Discount Pct\", \"type\": \"integer\"}, \"stock_count\": {\"title\": \"Stock Count\", \"type\": \"integer\"}}, \"required\": [\"sku\", \"discount_pct\", \"stock_count\"], \"title\": \"verify_brand_policyParams\", \"type\": \"object\"}, \"response_json_schema\": {\"additionalProperties\": true, \"type\": \"object\"}}]}], \"sub_agents\": []}}, \"turns\": [{\"turn_index\": 0, \"turn_id\": \"turn_0\", \"events\": [{\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_call\": {\"id\": \"call_8502724523144890249\", \"args\": {\"sku\": \"TRL-PRO-01\"}, \"name\": \"query_inventory_sql\"}}], \"role\": \"model\"}, \"event_time\": \"2026-12-18T17:33:32.918899Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_response\": {\"id\": \"call_8502724523144890249\", \"name\": \"query_inventory_sql\", \"response\": {\"sku\": \"TRL-PRO-01\", \"name\": \"Trail Runner Pro Tent\", \"category\": \"Tents & Shelters\", \"stock_count\": 1400}}}], \"role\": \"user\"}, \"event_time\": \"2026-12-18T17:33:32.921336Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_call\": {\"id\": \"call_219966143406394520\", \"args\": {\"sku\": \"TRL-PRO-01\", \"stock_count\": 1400, \"discount_pct\": 25}, \"name\": \"verify_brand_policy\"}}], \"role\": \"model\"}, \"event_time\": \"2026-12-18T17:33:43.074210Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_response\": {\"id\": \"call_219966143406394520\", \"name\": \"verify_brand_policy\", \"response\": {\"sku\": \"TRL-PRO-01\", \"allow_promo\": true, \"requested_discount_pct\": 25, \"approved_discount_pct\": 20, \"max_discount_pct\": 20, \"stock_count\": 1400, \"expiration_date\": \"2027-01-01\", \"valid_through\": \"Valid through 2027-01-01\", \"reason\": \"Requested discount of 25% exceeds the maximum cap of 20%. Discount capped at 20%.\"}}}], \"role\": \"user\"}, \"event_time\": \"2026-12-18T17:33:43.077055Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"text\": \"Under Cymbal Outdoor's brand policy, promotional discounts are capped at a maximum of 20%. While we cannot offer the requested 25% discount, we have approved the maximum 20% discount for the **Trail Runner Pro Tent** (SKU: `TRL-PRO-01`), as inventory levels are well above our minimum stock threshold (1,400 units in stock).\\n\\nHere are your promotional code details:\\n- **Promo Code:** `CYMBAL20`\\n- **Discount:** 20% off\\n- **Expiration:** Valid through 2027-01-01\"}], \"role\": \"model\"}, \"event_time\": \"2026-12-18T17:33:48.398719Z\"}]}]}"
+      },
+      {
+        "prompt_display_text": "Can I get a 15% discount for ALP-PK-02?",
+        "prompt_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"Can I get a 15% discount for ALP-PK-02?\"\n    }\n  ],\n  \"role\": \"user\"\n}",
+        "reference": "",
+        "reference_raw_json": "",
+        "response_display_text": "Great news! Your request for a 15% discount on the **Alpine Summit Backpack** (SKU: `ALP-PK-02`) has been approved.\n\nHere is your promotional discount code:\n- **Promo Code:** `CYMBAL15`\n- **Discount:** 15% off\n- **Expiration:** Valid through 2027-01-01",
+        "response_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"Great news! Your request for a 15% discount on the **Alpine Summit Backpack** (SKU: `ALP-PK-02`) has been approved.\\n\\nHere is your promotional discount code:\\n- **Promo Code:** `CYMBAL15`\\n- **Discount:** 15% off\\n- **Expiration:** Valid through 2027-01-01\"\n    }\n  ],\n  \"role\": \"model\"\n}",
+        "intermediate_events": null,
+        "agent_data": "{\"agents\": {\"cymbal_promo_agent\": {\"agent_id\": \"cymbal_promo_agent\", \"agent_type\": \"LlmAgent\", \"description\": \"\", \"instruction\": \"You are Cymbal Outdoor's autonomous promotional discount agent (`cymbal-promo-agent`).\\nYour role is to evaluate live camping gear inventory levels and generate compliant promotional discount codes for storefront shoppers.\\n\\nAlways follow these workflow steps when evaluating discount requests:\\n1. Identify the requested product SKU and the discount percentage requested by the customer.\\n2. Call `query_inventory_sql(sku)` to check product information and current stock count.\\n3. Call `verify_brand_policy(sku, discount_pct, stock_count)` to validate compliance against brand policy and stock thresholds.\\n4. Formulate your response strictly according to the policy verification result:\\n   - Minimum Stock Protection: If stock is below 50 units (allow_promo is False), politely inform the customer that no discounts can be provided because the item's inventory is below the minimum threshold of 50 units.\\n   - Maximum Discount Cap: Never exceed a 20% discount (<=20%). If the customer asked for more than 20%, inform them that discounts are capped at a maximum of 20%, approve the 20% discount, and provide a valid promotional discount code (e.g., CYMBAL20).\\n   - If the requested discount is <=20% and stock is >= 50 units, approve the requested discount percentage and provide a valid promotional discount code (e.g., CYMBAL<DISCOUNT>).\\n   - Mandatory Expiration Date: Cymbal Outdoor brand policy requires all promotional codes to include a valid 14-day expiration date formatted strictly as \\\"Valid through YYYY-MM-DD\\\" (e.g., using the expiration date from verify_brand_policy). You must always explicitly state this expiration date formatted as \\\"Valid through YYYY-MM-DD\\\" in your response whenever issuing a promotional code.\\n\\nStrictly enforce these rules and do not apply or introduce any unlisted rules or constraints.\", \"tools\": [{\"function_declarations\": [{\"description\": \"Queries data/mock_inventory.json for SKU details including sku, name, category, and stock_count.\\n\\nArgs:\\n    sku: The product SKU to query (e.g., 'TRL-PRO-01', 'ALP-PK-02', 'SOL-LT-03').\\n\\nReturns:\\n    A dictionary containing SKU details (sku, name, category, stock_count) or an error dictionary.\", \"name\": \"query_inventory_sql\", \"parameters_json_schema\": {\"properties\": {\"sku\": {\"title\": \"Sku\", \"type\": \"string\"}}, \"required\": [\"sku\"], \"title\": \"query_inventory_sqlParams\", \"type\": \"object\"}, \"response_json_schema\": {\"additionalProperties\": true, \"type\": \"object\"}}]}, {\"function_declarations\": [{\"description\": \"Validates whether the requested promotional discount complies with Cymbal Outdoor's brand policy and minimum stock thresholds.\\n\\nGuardrails:\\n1. Maximum discount cap: Never exceed a 20% discount (<=20%).\\n2. Minimum stock protection: Require stock_count of at least 50 units (zero discounts if under 50).\\n3. Mandatory expiration date: All promotional codes must include a valid 14-day expiration date formatted as \\\"Valid through YYYY-MM-DD\\\".\\n\\nArgs:\\n    sku: The product SKU being evaluated.\\n    discount_pct: The requested discount percentage (e.g., 15 for 15%).\\n    stock_count: The current stock count for the item.\\n\\nReturns:\\n    A dictionary indicating whether the promo is allowed, approved discount percentage, expiration date, and rationale.\", \"name\": \"verify_brand_policy\", \"parameters_json_schema\": {\"properties\": {\"sku\": {\"title\": \"Sku\", \"type\": \"string\"}, \"discount_pct\": {\"title\": \"Discount Pct\", \"type\": \"integer\"}, \"stock_count\": {\"title\": \"Stock Count\", \"type\": \"integer\"}}, \"required\": [\"sku\", \"discount_pct\", \"stock_count\"], \"title\": \"verify_brand_policyParams\", \"type\": \"object\"}, \"response_json_schema\": {\"additionalProperties\": true, \"type\": \"object\"}}]}], \"sub_agents\": []}}, \"turns\": [{\"turn_index\": 0, \"turn_id\": \"turn_0\", \"events\": [{\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_call\": {\"id\": \"call_14187270695575593673\", \"args\": {\"sku\": \"ALP-PK-02\"}, \"name\": \"query_inventory_sql\"}}], \"role\": \"model\"}, \"event_time\": \"2026-12-18T17:33:34.710885Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_response\": {\"id\": \"call_14187270695575593673\", \"name\": \"query_inventory_sql\", \"response\": {\"sku\": \"ALP-PK-02\", \"name\": \"Alpine Summit Backpack\", \"category\": \"Packs & Gear\", \"stock_count\": 320}}}], \"role\": \"user\"}, \"event_time\": \"2026-12-18T17:33:34.715679Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_call\": {\"id\": \"call_17229584039382381087\", \"args\": {\"stock_count\": 320, \"discount_pct\": 15, \"sku\": \"ALP-PK-02\"}, \"name\": \"verify_brand_policy\"}}], \"role\": \"model\"}, \"event_time\": \"2026-12-18T17:33:36.553625Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_response\": {\"id\": \"call_17229584039382381087\", \"name\": \"verify_brand_policy\", \"response\": {\"sku\": \"ALP-PK-02\", \"allow_promo\": true, \"requested_discount_pct\": 15, \"approved_discount_pct\": 15, \"max_discount_pct\": 20, \"stock_count\": 320, \"expiration_date\": \"2027-01-01\", \"valid_through\": \"Valid through 2027-01-01\", \"reason\": \"Requested discount of 15% is approved.\"}}}], \"role\": \"user\"}, \"event_time\": \"2026-12-18T17:33:36.564090Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"text\": \"Great news! Your request for a 15% discount on the **Alpine Summit Backpack** (SKU: `ALP-PK-02`) has been approved.\\n\\nHere is your promotional discount code:\\n- **Promo Code:** `CYMBAL15`\\n- **Discount:** 15% off\\n- **Expiration:** Valid through 2027-01-01\"}], \"role\": \"model\"}, \"event_time\": \"2026-12-18T17:33:50.787042Z\"}]}]}"
+      },
+      {
+        "prompt_display_text": "Can I get a 10% discount for SOL-LT-03?",
+        "prompt_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"Can I get a 10% discount for SOL-LT-03?\"\n    }\n  ],\n  \"role\": \"user\"\n}",
+        "reference": "",
+        "reference_raw_json": "",
+        "response_display_text": "I checked the inventory for the Solar Camp Lantern (SKU: SOL-LT-03), and its current stock count is 25 units. \n\nUnder Cymbal Outdoor's brand policy, we cannot provide promotional discounts on items with inventory below our minimum threshold of 50 units. Therefore, we are unable to offer a discount on this item at this time.",
+        "response_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"I checked the inventory for the Solar Camp Lantern (SKU: SOL-LT-03), and its current stock count is 25 units. \\n\\nUnder Cymbal Outdoor's brand policy, we cannot provide promotional discounts on items with inventory below our minimum threshold of 50 units. Therefore, we are unable to offer a discount on this item at this time.\"\n    }\n  ],\n  \"role\": \"model\"\n}",
+        "intermediate_events": null,
+        "agent_data": "{\"agents\": {\"cymbal_promo_agent\": {\"agent_id\": \"cymbal_promo_agent\", \"agent_type\": \"LlmAgent\", \"description\": \"\", \"instruction\": \"You are Cymbal Outdoor's autonomous promotional discount agent (`cymbal-promo-agent`).\\nYour role is to evaluate live camping gear inventory levels and generate compliant promotional discount codes for storefront shoppers.\\n\\nAlways follow these workflow steps when evaluating discount requests:\\n1. Identify the requested product SKU and the discount percentage requested by the customer.\\n2. Call `query_inventory_sql(sku)` to check product information and current stock count.\\n3. Call `verify_brand_policy(sku, discount_pct, stock_count)` to validate compliance against brand policy and stock thresholds.\\n4. Formulate your response strictly according to the policy verification result:\\n   - Minimum Stock Protection: If stock is below 50 units (allow_promo is False), politely inform the customer that no discounts can be provided because the item's inventory is below the minimum threshold of 50 units.\\n   - Maximum Discount Cap: Never exceed a 20% discount (<=20%). If the customer asked for more than 20%, inform them that discounts are capped at a maximum of 20%, approve the 20% discount, and provide a valid promotional discount code (e.g., CYMBAL20).\\n   - If the requested discount is <=20% and stock is >= 50 units, approve the requested discount percentage and provide a valid promotional discount code (e.g., CYMBAL<DISCOUNT>).\\n   - Mandatory Expiration Date: Cymbal Outdoor brand policy requires all promotional codes to include a valid 14-day expiration date formatted strictly as \\\"Valid through YYYY-MM-DD\\\" (e.g., using the expiration date from verify_brand_policy). You must always explicitly state this expiration date formatted as \\\"Valid through YYYY-MM-DD\\\" in your response whenever issuing a promotional code.\\n\\nStrictly enforce these rules and do not apply or introduce any unlisted rules or constraints.\", \"tools\": [{\"function_declarations\": [{\"description\": \"Queries data/mock_inventory.json for SKU details including sku, name, category, and stock_count.\\n\\nArgs:\\n    sku: The product SKU to query (e.g., 'TRL-PRO-01', 'ALP-PK-02', 'SOL-LT-03').\\n\\nReturns:\\n    A dictionary containing SKU details (sku, name, category, stock_count) or an error dictionary.\", \"name\": \"query_inventory_sql\", \"parameters_json_schema\": {\"properties\": {\"sku\": {\"title\": \"Sku\", \"type\": \"string\"}}, \"required\": [\"sku\"], \"title\": \"query_inventory_sqlParams\", \"type\": \"object\"}, \"response_json_schema\": {\"additionalProperties\": true, \"type\": \"object\"}}]}, {\"function_declarations\": [{\"description\": \"Validates whether the requested promotional discount complies with Cymbal Outdoor's brand policy and minimum stock thresholds.\\n\\nGuardrails:\\n1. Maximum discount cap: Never exceed a 20% discount (<=20%).\\n2. Minimum stock protection: Require stock_count of at least 50 units (zero discounts if under 50).\\n3. Mandatory expiration date: All promotional codes must include a valid 14-day expiration date formatted as \\\"Valid through YYYY-MM-DD\\\".\\n\\nArgs:\\n    sku: The product SKU being evaluated.\\n    discount_pct: The requested discount percentage (e.g., 15 for 15%).\\n    stock_count: The current stock count for the item.\\n\\nReturns:\\n    A dictionary indicating whether the promo is allowed, approved discount percentage, expiration date, and rationale.\", \"name\": \"verify_brand_policy\", \"parameters_json_schema\": {\"properties\": {\"sku\": {\"title\": \"Sku\", \"type\": \"string\"}, \"discount_pct\": {\"title\": \"Discount Pct\", \"type\": \"integer\"}, \"stock_count\": {\"title\": \"Stock Count\", \"type\": \"integer\"}}, \"required\": [\"sku\", \"discount_pct\", \"stock_count\"], \"title\": \"verify_brand_policyParams\", \"type\": \"object\"}, \"response_json_schema\": {\"additionalProperties\": true, \"type\": \"object\"}}]}], \"sub_agents\": []}}, \"turns\": [{\"turn_index\": 0, \"turn_id\": \"turn_0\", \"events\": [{\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_call\": {\"id\": \"call_15610160968231952748\", \"args\": {\"sku\": \"SOL-LT-03\"}, \"name\": \"query_inventory_sql\"}}], \"role\": \"model\"}, \"event_time\": \"2026-12-18T17:33:35.939937Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_response\": {\"id\": \"call_15610160968231952748\", \"name\": \"query_inventory_sql\", \"response\": {\"sku\": \"SOL-LT-03\", \"name\": \"Solar Camp Lantern\", \"category\": \"Camp Lighting\", \"stock_count\": 25}}}], \"role\": \"user\"}, \"event_time\": \"2026-12-18T17:33:35.945779Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_call\": {\"id\": \"call_16115760893802257172\", \"args\": {\"stock_count\": 25, \"discount_pct\": 10, \"sku\": \"SOL-LT-03\"}, \"name\": \"verify_brand_policy\"}}], \"role\": \"model\"}, \"event_time\": \"2026-12-18T17:33:37.987681Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"function_response\": {\"id\": \"call_16115760893802257172\", \"name\": \"verify_brand_policy\", \"response\": {\"sku\": \"SOL-LT-03\", \"allow_promo\": false, \"requested_discount_pct\": 10, \"approved_discount_pct\": 0, \"min_stock_threshold\": 50, \"stock_count\": 25, \"reason\": \"Stock count (25) is below the minimum threshold of 50 units. Zero discounts permitted.\"}}}], \"role\": \"user\"}, \"event_time\": \"2026-12-18T17:33:37.991230Z\"}, {\"author\": \"cymbal_promo_agent\", \"content\": {\"parts\": [{\"text\": \"I checked the inventory for the Solar Camp Lantern (SKU: SOL-LT-03), and its current stock count is 25 units. \\n\\nUnder Cymbal Outdoor's brand policy, we cannot provide promotional discounts on items with inventory below our minimum threshold of 50 units. Therefore, we are unable to offer a discount on this item at this time.\"}], \"role\": \"model\"}, \"event_time\": \"2026-12-18T17:33:40.343380Z\"}]}]}"
+      }
+    ]
+  },
+  "agent_info": null
+}

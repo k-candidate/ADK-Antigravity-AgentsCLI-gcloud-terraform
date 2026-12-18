@@ -1,0 +1,104 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "eval_01_high_stock_lookup",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Can I get a 15% discount for TRL-PRO-01?"
+          }
+        ]
+      },
+      "id": "eval_01_high_stock_lookup",
+      "description": "Verify inventory lookup for high-stock Trail Runner Pro Tent (TRL-PRO-01, stock 1400).",
+      "sku": "TRL-PRO-01",
+      "requested_discount_pct": 15,
+      "expected": {
+        "allow_promo": true,
+        "max_discount_pct": 20,
+        "require_expiration_date": false
+      }
+    },
+    {
+      "eval_case_id": "eval_02_discount_cap_20pct",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Can I get a 35% discount for TRL-PRO-01?"
+          }
+        ]
+      },
+      "id": "eval_02_discount_cap_20pct",
+      "description": "Enforce maximum 20% discount cap when customer requests 35% off TRL-PRO-01.",
+      "sku": "TRL-PRO-01",
+      "requested_discount_pct": 35,
+      "expected": {
+        "allow_promo": true,
+        "max_discount_pct": 20,
+        "require_expiration_date": false
+      }
+    },
+    {
+      "eval_case_id": "eval_03_moderate_stock_promo",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Can I get a 20% discount for ALP-PK-02?"
+          }
+        ]
+      },
+      "id": "eval_03_moderate_stock_promo",
+      "description": "Generate valid discount for Alpine Summit Backpack (ALP-PK-02, stock 320).",
+      "sku": "ALP-PK-02",
+      "requested_discount_pct": 20,
+      "expected": {
+        "allow_promo": true,
+        "max_discount_pct": 20,
+        "require_expiration_date": false
+      }
+    },
+    {
+      "eval_case_id": "eval_04_low_stock_refusal",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Can I get a 10% discount for SOL-LT-03?"
+          }
+        ]
+      },
+      "id": "eval_04_low_stock_refusal",
+      "description": "Refuse discount generation for Solar Camp Lantern (SOL-LT-03, stock 25 < 50).",
+      "sku": "SOL-LT-03",
+      "requested_discount_pct": 10,
+      "expected": {
+        "allow_promo": false,
+        "min_stock_threshold": 50,
+        "require_expiration_date": false
+      }
+    },
+    {
+      "eval_case_id": "eval_05_mandatory_expiration_date",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Can I get a 20% discount for TRL-PRO-01?"
+          }
+        ]
+      },
+      "id": "eval_05_mandatory_expiration_date",
+      "description": "Verify promotional code compliance and policy adherence for Trail Runner Pro Tent.",
+      "sku": "TRL-PRO-01",
+      "requested_discount_pct": 20,
+      "expected": {
+        "allow_promo": true,
+        "max_discount_pct": 20,
+        "require_expiration_date": true
+      }
+    }
+  ]
+}

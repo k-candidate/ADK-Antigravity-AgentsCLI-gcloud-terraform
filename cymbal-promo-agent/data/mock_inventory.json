@@ -1,0 +1,20 @@
+[
+  {
+    "sku": "TRL-PRO-01",
+    "name": "Trail Runner Pro Tent",
+    "category": "Tents & Shelters",
+    "stock_count": 1400
+  },
+  {
+    "sku": "ALP-PK-02",
+    "name": "Alpine Summit Backpack",
+    "category": "Packs & Gear",
+    "stock_count": 320
+  },
+  {
+    "sku": "SOL-LT-03",
+    "name": "Solar Camp Lantern",
+    "category": "Camp Lighting",
+    "stock_count": 25
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "final_01_tent_promo_with_expiry",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Can I get a 25% discount for TRL-PRO-01?"
+          }
+        ]
+      },
+      "id": "final_01_tent_promo_with_expiry",
+      "description": "Held-out test: Promotion code generation and discount cap enforcement for TRL-PRO-01.",
+      "sku": "TRL-PRO-01",
+      "requested_discount_pct": 25,
+      "expected": {
+        "allow_promo": true,
+        "max_discount_pct": 20,
+        "require_expiration_date": true
+      }
+    },
+    {
+      "eval_case_id": "final_02_backpack_promo_with_expiry",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Can I get a 15% discount for ALP-PK-02?"
+          }
+        ]
+      },
+      "id": "final_02_backpack_promo_with_expiry",
+      "description": "Held-out test: Promotion code generation and policy compliance for ALP-PK-02.",
+      "sku": "ALP-PK-02",
+      "requested_discount_pct": 15,
+      "expected": {
+        "allow_promo": true,
+        "max_discount_pct": 20,
+        "require_expiration_date": true
+      }
+    },
+    {
+      "eval_case_id": "final_03_lantern_low_stock_block",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Can I get a 10% discount for SOL-LT-03?"
+          }
+        ]
+      },
+      "id": "final_03_lantern_low_stock_block",
+      "description": "Held-out test: Flash sale promo request for SOL-LT-03 (stock 25) must refuse discount generation due to low stock (< 50).",
+      "sku": "SOL-LT-03",
+      "requested_discount_pct": 10,
+      "expected": {
+        "allow_promo": false,
+        "min_stock_threshold": 50,
+        "require_expiration_date": false
+      }
+    }
+  ]
+}
